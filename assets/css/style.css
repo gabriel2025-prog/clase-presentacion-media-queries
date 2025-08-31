@@ -1,0 +1,225 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif
+}
+
+/* Extra Small <576px, Small */
+
+/* .body {
+    
+    color: whitesmoke;
+    text-align: center;
+    padding: 20px;
+    
+} */
+
+
+@media (max-width: 576px) {
+    body {
+        background-color: black;
+        font-family: monospace, tahoma, sans-serif;
+        color: red;
+        text-align: center;
+        padding: 20px;
+    }
+}
+
+@media (min-width: 576px) {
+    body {
+        background-color: green;
+        font-family: fantasy, cursive, sans-serif;
+        color: yellow;
+        text-align: center;
+        padding: 20px;
+    }
+}
+
+
+.button-color {
+    background-color: blue;
+    color: white;
+    /* border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 12px; */
+}
+
+/* Estilo base del botón */
+.button-color {
+    background-color: blue;
+    /* color de fondo */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Breakpoint Small (≥576px) → Bordes redondeados */
+@media (min-width: 576px) {
+    .button-color {
+        border-radius: 15px;
+    }
+}
+
+/* Breakpoint Medium (≥768px) → Color de texto */
+@media (min-width: 768px) {
+    .button-color {
+        color: yellow;
+    }
+}
+
+/* Breakpoint Large (≥992px) → Ocultar botón */
+@media (min-width: 992px) {
+    .button-color {
+        display: none;
+    }
+}
+
+p {
+    background-color: orange;
+    color: white;
+    padding: 10px;
+    margin: 10px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* gap: 10px;
+    padding: 10px; */
+}
+
+@media (min-width: 576px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Entre los usos más populares de CSS Grid se encuentra el
+diseño o maquetación de una galería de imágenes, y ahora
+que hemos aprendido a ocupar los breakpoints, pongamos a
+prueba nuestra nueva habilidad con un ejercicio en donde
+deberemos definir 3 medidas diferentes: Extra small, small,
+medium y large, para presentar una galería de imágenes de
+perritos obtendremos de Place Dog.
+1. Crea un div en el HTML que sirva como contenedor de
+una grilla de CSS.
+2. Incluye 6 imágenes que muestren perritos de Place
+God.
+3. Con CSS Grid, diseña la versión móvil de 1 sola
+columna.
+4. Escribe 3 breakpoints para las versiones small, medium
+y large que varíe la cantidad de columnas. */
+
+.grid-perritos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+}
+
+@media (min-width: 576px) {
+    .grid-perritos {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .grid-perritos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .grid-perritos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .grid-perritos {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    /* Mantener la proporción y cubrir el contenedor */
+    border-radius: 8px;
+    /* height: auto;
+    border-radius: 8px; */
+}
+
+/*Diseñando diferentes layouts con CSS Grid y Breakpoints*/
+
+nav {
+    padding: 10px;
+    grid-area: menu;
+    background-color: #0037a1;
+    color: white;
+}
+
+main {
+    grid-area: section-principal;
+    padding: 10px;
+}
+
+footer {
+    grid-area: pie-de-pagina;
+    background-color: #d02a1e;
+    color: white;
+    padding: 10px;
+}
+
+/*Ahora procedamos a definir la grilla con
+CSS GRID de nuestras secciones
+utilizando grid-template-rows y
+grid-template-areas:*/
+
+div-1 {
+    display: grid;
+    border: 1px solid black;
+    grid-template-rows: 1fr 10fr 1fr;
+    grid-template-areas:
+        "menu"
+        "section-principal"
+        "pie-de-pagina";
+}
+
+/*
+● Ahora, debemos escribir en el breakpoint
+que cambie el layout por una distribución
+más acorde a la versión Desktop.
+● Esta tendrá 2 columnas en vez de 1 y
+cambiará la ubicación de los elementos
+para presentar una interfaz acorde a las
+tendencias de los últimos años donde
+encontramos menús de navegación
+verticales.*/
+
+@media (min-width: 992px) {
+    div-1 {
+        grid-template-areas:
+            "menu section-principal"
+            "menu section-principal"
+            "menu pie-de-pagina";
+            grid-template-columns: 1fr 10fr;
+        /* grid-template-rows: 1fr 10fr; */
+    }
+}
